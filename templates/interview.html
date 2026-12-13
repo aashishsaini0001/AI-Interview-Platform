@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mock Interview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='interview.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="interview-nav">
+
+        <h2>🤖 <span>AI</span> Interview</h2>
+
+        <div class="nav-links">
+            <a href="/">⌂ Home</a>
+            <a href="/dashboard">▣ Dashboard</a>
+            <a href="/logout" class="nav-btn">↪ Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="interview-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ✦ Practice • Improve • Succeed
+            </div>
+
+            <h1>
+                AI Mock <span>Interview</span>
+            </h1>
+
+            <p>
+                Practice real interview questions, improve your
+                communication skills, and build confidence for your
+                next opportunity.
+            </p>
+
+            <div class="hero-features">
+
+                <div class="feature">
+                    <div class="feature-icon">🧠</div>
+                    <div>
+                        <h4>Smart Questions</h4>
+                        <small>AI-powered practice</small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🎤</div>
+                    <div>
+                        <h4>Voice Support</h4>
+                        <small>Speak your answers</small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <div>
+                        <h4>Smart Feedback</h4>
+                        <small>Improve your score</small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <div>
+                        <h4>Build Confidence</h4>
+                        <small>Practice every day</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AI Illustration -->
+        <div class="ai-illustration">
+
+            <div class="speech-bubble">
+                Your next<br>
+                opportunity<br>
+                starts here!
+            </div>
+
+            <div class="robot">
+
+                <div class="robot-head">
+                    <div class="robot-eye"></div>
+                    <div class="robot-eye"></div>
+                    <div class="robot-smile"></div>
+                </div>
+
+                <div class="robot-body">
+                    <div class="robot-screen">AI</div>
+                </div>
+
+                <div class="robot-arm left-arm"></div>
+                <div class="robot-arm right-arm"></div>
+
+            </div>
+
+            <div class="success-card">
+                ✓ Learn<br>
+                ✓ Practice<br>
+                ✓ Improve<br>
+                ✓ Grow
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Category Section -->
+    <section class="category-section">
+
+        <div class="category-header">
+
+            <div class="target-icon">🎯</div>
+
+            <div>
+                <h2>Select Interview Category</h2>
+
+                <p>
+                    Choose a category that matches your preparation focus.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Category Cards -->
+        <div class="category-cards">
+
+            <div class="category-card active"
+                 onclick="selectCategory('HR', this)">
+
+                <div class="category-icon">👔</div>
+
+                <h3>HR Interview</h3>
+
+                <p>
+                    Practice common HR questions and improve your confidence.
+                </p>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="selectCategory('Technical', this)">
+
+                <div class="category-icon">💻</div>
+
+                <h3>Technical</h3>
+
+                <p>
+                    Test your technical and programming knowledge.
+                </p>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="selectCategory('Python', this)">
+
+                <div class="category-icon">🐍</div>
+
+                <h3>Python</h3>
+
+                <p>
+                    Practice Python programming interview questions.
+                </p>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="selectCategory('Java', this)">
+
+                <div class="category-icon">☕</div>
+
+                <h3>Java</h3>
+
+                <p>
+                    Prepare Java and OOP interview questions.
+                </p>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="selectCategory('General', this)">
+
+                <div class="category-icon">🌐</div>
+
+                <h3>General</h3>
+
+                <p>
+                    Practice general career and interview questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hidden Category -->
+        <select id="category" style="display:none;">
+
+            <option value="HR">HR</option>
+            <option value="Technical">Technical</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="General">General</option>
+
+        </select>
+
+
+        <!-- Start Interview -->
+        <div class="start-interview-box">
+
+            <button type="button"
+                    onclick="startInterview()">
+                ▶ Start Interview
+            </button>
+
+        </div>
+
+
+        <!-- Interview Area -->
+        <div id="interviewArea">
+
+            <div class="interview-top">
+
+                <div class="progress">
+                    Question
+                    <span id="questionNumber">1</span>
+                    /
+                    <span id="totalQuestions">10</span>
+                </div>
+
+                <div class="timer">
+                    ⏱️ Time Left:
+                    <span id="timer">60</span>
+                    seconds
+                </div>
+
+            </div>
+
+
+            <div class="question-box">
+
+                <p>🤖 AI INTERVIEWER</p>
+
+                <h2 id="question">
+                    Tell me about yourself.
+                </h2>
+
+            </div>
+
+
+            <textarea
+                id="answer"
+                placeholder="Type your answer here..."></textarea>
+
+
+            <button type="button"
+                    class="voice-btn"
+                    onclick="startVoice()">
+                🎤 Speak Answer
+            </button>
+
+
+            <p id="result"></p>
+
+
+            <div class="interview-buttons">
+
+                <button type="button"
+                        onclick="submitAnswer()">
+                    Submit Answer
+                </button>
+
+                <button type="button"
+                        onclick="nextQuestion()">
+                    Next Question →
+                </button>
+                
+                <button onclick="speakQuestion()">🔊 Speak Question</button>
+                
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

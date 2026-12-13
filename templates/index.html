@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Platform</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <h2>🤖 AI Interview</h2>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="#features">Features</a>
+
+            {% if session.get("user") %}
+
+                <a href="/dashboard">Dashboard</a>
+
+                <a href="/gd">💬 GD Practice</a>
+                
+                <a href="/logout" class="nav-btn">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+
+                <a href="/register" class="nav-btn">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% if session.get("user") %}
+
+            <a class="practice-btn" href="/interview">
+                Start Practice →
+            </a>
+
+        {% else %}
+
+            <a class="practice-btn" href="/login">
+                Start Practice →
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <p class="tag">
+                ✦ SMART INTERVIEW PREPARATION
+            </p>
+
+            <h1>
+                Prepare Better.
+                <br>
+
+                Interview With
+
+                <span>
+                    Confidence.
+                </span>
+            </h1>
+
+            <p class="hero-description">
+
+                Practice for your dream job with AI-powered mock interviews,
+                voice answers and helpful feedback.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                {% if session.get("user") %}
+
+                    <a class="btn" href="/interview">
+                        🤖 Start Mock Interview
+                    </a>
+
+                {% else %}
+
+                    <a class="btn" href="/login">
+                        🤖 Start Mock Interview
+                    </a>
+
+                {% endif %}
+
+                <a class="learn-btn" href="#features">
+                    Explore Features ↓
+                </a>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>10</h3>
+
+                    <p>
+                        Interview Questions
+                    </p>
+                </div>
+
+                <div>
+                    <h3>AI</h3>
+
+                    <p>
+                        Smart Practice
+                    </p>
+                </div>
+
+                <div>
+                    <h3>🎤</h3>
+
+                    <p>
+                        Voice Answers
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Image -->
+
+        <div class="hero-image">
+
+            <div class="image-glow"></div>
+
+            <img
+                src="{{ url_for('static', filename='interview.jpg') }}"
+                alt="AI Interview"
+            >
+
+            <div class="floating-card">
+
+                🤖
+
+                <span>
+                    AI Ready
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features -->
+
+    <section
+        class="features"
+        id="features"
+    >
+
+        <p class="section-tag">
+            ✦ WHY CHOOSE US
+        </p>
+
+
+        <h2>
+
+            Everything You Need To
+
+            <span>
+                Practice Better
+            </span>
+
+        </h2>
+
+
+        <p class="section-description">
+
+            Build confidence and improve your interview skills with
+            smart AI-powered tools.
+
+        </p>
+
+
+        <div class="cards">
+
+
+            <!-- Card 1 -->
+
+            <a href="/interview" class="card">
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Interview
+                </h3>
+
+                <p>
+
+                    Practice common interview questions and
+                    prepare confidently.
+
+                </p>
+
+                <span class="card-link">
+                    Start Interview →
+                </span>
+
+            </a>
+
+
+            <!-- Card 2 -->
+
+            <a href="/interview" class="card">
+
+                <div class="feature-icon">
+                    🎤
+                </div>
+
+                <h3>
+                    Voice Practice
+                </h3>
+
+                <p>
+
+                    Speak your answers and practice like
+                    a real interview.
+
+                </p>
+
+                <span class="card-link">
+                    Practice Voice →
+                </span>
+
+            </a>
+
+
+            <!-- Card 3 -->
+
+            <a href="/dashboard" class="card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Smart Feedback
+                </h3>
+
+                <p>
+
+                    View your interview scores and
+                    track your performance.
+
+                </p>
+
+                <span class="card-link">
+                    View Feedback →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA Section -->
+
+    <section class="cta-section">
+
+        <p>
+            READY TO PRACTICE?
+        </p>
+
+        <h2>
+            Take The First Step Towards Your Dream Job
+        </h2>
+
+        <p class="cta-description">
+            Practice with AI, improve your answers and build confidence
+            before your next real interview.
+        </p>
+
+
+        {% if session.get("user") %}
+
+            <a
+                href="/interview"
+                class="cta-btn"
+            >
+                Start Your Interview →
+            </a>
+
+        {% else %}
+
+            <a
+                href="/login"
+                class="cta-btn"
+            >
+                Start Your Interview →
+            </a>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-content">
+
+
+            <!-- About -->
+
+            <div class="footer-column footer-about">
+
+                <h3>
+                    🤖 AI Interview
+                </h3>
+
+                <p>
+                    Practice smarter. Speak confidently.
+                    Improve your interview performance with
+                    AI-powered practice.
+                </p>
+
+            </div>
+
+
+            <!-- Platform -->
+
+            <div class="footer-column">
+
+                <h4>
+                    PLATFORM
+                </h4>
+
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+
+                <a href="/interview">
+                    Practice Interview
+                </a>
+
+                <a href="#features">
+                    Features
+                </a>
+
+            </div>
+
+
+            <!-- Interview -->
+
+            <div class="footer-column">
+
+                <h4>
+                    INTERVIEW
+                </h4>
+
+                <a href="/interview">
+                    HR Interview
+                </a>
+
+                <a href="/interview">
+                    Technical
+                </a>
+
+                <a href="/interview">
+                    Python / Java
+                </a>
+
+            </div>
+
+
+            <!-- Account -->
+
+            <div class="footer-column">
+
+                <h4>
+                    ACCOUNT
+                </h4>
+
+                {% if session.get("user") %}
+
+                    <a href="/dashboard">
+                        My Dashboard
+                    </a>
+
+                    <a href="/logout">
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a href="/login">
+                        Sign In
+                    </a>
+
+                    <a href="/register">
+                        Create Account
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AI Interview Platform
+            </p>
+
+            <p>
+                Practice • Improve • Succeed
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - AI Interview</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='register.css') }}">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- Register Section -->
+
+        <div class="register-section">
+
+            <h1>CREATE ACCOUNT</h1>
+
+            <p class="register-subtitle">
+                Start your AI-powered interview journey today!
+            </p>
+
+            <form method="POST">
+
+                <div class="input-box">
+                    <span>👤</span>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Full Name"
+                        required
+                    >
+                </div>
+
+                <div class="input-box">
+                    <span>📧</span>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                    >
+                </div>
+
+                <div class="input-box">
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Create Password"
+                        required
+                    >
+
+                    <span
+                        class="show-password"
+                        onclick="togglePassword()"
+                    >
+                        👁️
+                    </span>
+                </div>
+
+                <button type="submit">
+                    CREATE ACCOUNT →
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+
+                <a href="/login">
+                    Sign In
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- Welcome Section -->
+
+        <div class="welcome-section">
+
+            <div class="logo">
+                🤖 AI INTERVIEW
+            </div>
+
+            <p class="small-text">
+                Your AI-Powered Interview Coach
+            </p>
+
+            <div class="welcome-content">
+
+                <h1>START YOUR</h1>
+
+                <h2>SUCCESS JOURNEY</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    Practice interviews with AI,
+                    improve your confidence and
+                    prepare for your dream job.
+                </p>
+
+            </div>
+
+            <div class="robot">
+                🤖
+            </div>
+
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+            } else {
+
+                password.type = "password";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Group Discussion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='gd.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="gd-nav">
+
+    <h2>
+        🤖 <span>AI</span> Interview Platform
+    </h2>
+
+    <div class="nav-links">
+
+        <a href="/">⌂ Home</a>
+
+        <a href="/dashboard">▣ Dashboard</a>
+
+        <a href="/gd" class="active">
+            💬 GD Practice
+        </a>
+
+        <a href="/gd_performance">
+            📊 GD Performance
+        </a>
+
+        <a href="/logout" class="logout">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="gd-hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            ✦ Practice • Speak • Improve
+        </div>
+
+        <h1>
+            AI Group <span>Discussion</span>
+        </h1>
+
+        <p>
+            Build your confidence, improve your communication
+            skills and practice real GD conversations with AI.
+        </p>
+
+        <div class="hero-features">
+
+            <div>
+                <span>🎤</span>
+                <strong>Real GD Scenarios</strong>
+                <small>Practice any topic</small>
+            </div>
+
+            <div>
+                <span>🤖</span>
+                <strong>AI Participant</strong>
+                <small>Natural conversation</small>
+            </div>
+
+            <div>
+                <span>📊</span>
+                <strong>Detailed Feedback</strong>
+                <small>Track your progress</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<section class="gd-section">
+
+
+<!-- =========================
+     START GD
+========================= -->
+
+<div class="topic-box" id="topicBox">
+
+    <div class="section-title">
+
+        <span>🎯</span>
+
+        <div>
+            <h2>Choose Your GD Topic</h2>
+
+            <p>
+                Enter any topic or select a quick practice topic.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="topic-input-row">
+
+        <div class="input-wrap">
+
+            <span>💬</span>
+
+            <input
+                type="text"
+                id="topic"
+                placeholder="Example: Is social media good or bad?"
+            >
+
+        </div>
+        
+        <button type="button" onclick="startGD()">
+          🚀 Start Group Discussion
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     QUICK TOPICS
+========================= -->
+
+<section class="quick-section">
+
+    <div class="section-heading">
+
+        <h2>▦ Quick Practice Topics</h2>
+
+        <p>
+            Click on any topic to start your GD practice instantly.
+        </p>
+
+    </div>
+
+
+    <div class="quick-grid">
+
+        <button onclick="setGDTopic('Artificial Intelligence')">
+            🤖
+            <span>Artificial Intelligence</span>
+        </button>
+
+        <button onclick="setGDTopic('Social Media')">
+            💬
+            <span>Social Media</span>
+        </button>
+
+        <button onclick="setGDTopic('AI and Jobs')">
+            💼
+            <span>AI and Jobs</span>
+        </button>
+
+        <button onclick="setGDTopic('Online Education')">
+            🎓
+            <span>Online Education</span>
+        </button>
+
+        <button onclick="setGDTopic('Climate Change')">
+            🌱
+            <span>Climate Change</span>
+        </button>
+
+        <button onclick="setGDTopic('Technology')">
+            💻
+            <span>Technology</span>
+        </button>
+
+        <button onclick="setGDTopic('Work From Home')">
+            🏠
+            <span>Work From Home</span>
+        </button>
+
+        <button onclick="setGDTopic('Online Gaming')">
+            🎮
+            <span>Online Gaming</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROGRESS
+========================= -->
+
+<section class="progress-box">
+
+    <div>
+
+        <h2>📊 Your GD Progress</h2>
+
+        <p>
+            Track your performance and see how you're improving.
+        </p>
+
+        <div class="stats">
+
+            <div>
+                <span>📋</span>
+                <small>Total GDs</small>
+                <strong>{{ total_gds }}</strong>
+            </div>
+
+            <div>
+                <span>☆</span>
+                <small>Average Score</small>
+                <strong>{{ average_score }}<em>/100</em></strong>
+            </div>
+
+            <div>
+                <span>🏆</span>
+                <small>Best Score</small>
+                <strong>{{ best_score }}<em>/100</em></strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="progress-art">
+        📈
+        <strong>Keep<br>Going!</strong>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section class="skills-section">
+
+    <div class="section-heading">
+
+        <h2>★ What You Will Practice</h2>
+
+        <p>
+            Focus on key skills to become a better GD participant.
+        </p>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <span>🎤</span>
+            <h3>Communication</h3>
+            <p>Speak clearly and confidently.</p>
+        </div>
+
+        <div class="skill">
+            <span>🎯</span>
+            <h3>Relevance</h3>
+            <p>Stay connected to the topic.</p>
+        </div>
+
+        <div class="skill">
+            <span>💡</span>
+            <h3>Point Quality</h3>
+            <p>Give meaningful arguments.</p>
+        </div>
+
+        <div class="skill">
+            <span>🤝</span>
+            <h3>Counter Points</h3>
+            <p>Respond to different opinions.</p>
+        </div>
+
+        <div class="skill">
+            <span>🔄</span>
+            <h3>Avoid Repetition</h3>
+            <p>Bring new ideas and perspectives.</p>
+        </div>
+
+        <div class="skill">
+            <span>🇬🇧</span>
+            <h3>English</h3>
+            <p>Improve your spoken English.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="how-section">
+
+    <div class="section-heading">
+
+        <h2>⚙ How GD Practice Works</h2>
+
+        <p>
+            It's simple. Just follow these three steps.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <span>01</span>
+
+            <div>
+                <h3>💬 Choose Topic</h3>
+                <p>
+                    Enter your own topic or select
+                    from quick topics.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+
+            <span>02</span>
+
+            <div>
+                <h3>🤖 Discuss With AI</h3>
+                <p>
+                    Chat with the AI participant
+                    in real-time.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+
+            <span>03</span>
+
+            <div>
+                <h3>📊 Get AI Evaluation</h3>
+                <p>
+                    Receive detailed feedback
+                    and improve your skills.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     AI PARTICIPANT
+========================= -->
+
+<section class="bottom-grid">
+
+
+<div class="ai-card">
+
+    <div class="robot">
+        🤖
+    </div>
+
+    <div>
+
+        <h2>AI Participant</h2>
+
+        <p>
+            "I will participate like another student
+            in the discussion. I may agree, disagree,
+            ask a question, or introduce a new point."
+        </p>
+
+        <span>
+            ✓ Not an interviewer • Real GD experience
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     RECENT REPORTS
+========================= -->
+
+<div class="recent-card">
+
+    <div class="recent-heading">
+
+        <h2>◷ Recent GD Practice</h2>
+
+        <a href="/gd_performance">
+            View All Reports →
+        </a>
+
+    </div>
+
+
+    {% if recent_reports %}
+
+    {% for report in recent_reports %}
+
+    <div class="recent-row">
+
+        <span>
+            💬 {{ report[0] }}
+        </span>
+
+        <strong>
+            {{ report[1] }}/100
+        </strong>
+
+        <small>
+            {{ report[2] }}
+        </small>
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <div class="no-reports">
+        No GD reports yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ACTUAL GD AREA
+========================= -->
+
+<div class="gd-area" id="gdArea">
+
+    <div class="gd-header">
+
+        <div>
+
+            <small>DISCUSSION TOPIC</small>
+
+            <h2 id="topicTitle"></h2>
+
+        </div>
+
+        <button
+            type="button"
+            onclick="endGD()"
+            class="end-btn">
+
+            End GD
+
+        </button>
+
+    </div>
+
+
+
+    <div class="participants">
+    <div class="participant">
+        🤖 <span>Alex — AI Participant</span>
+    </div>
+
+    <div class="participant ai-two">
+        👩‍💻 <span>Priya — AI Participant</span>
+    </div>
+
+    <div class="participant you">
+        👤 <span>You</span>
+    </div>
+    </div>
+
+
+
+    <div
+        class="discussion-box"
+        id="discussionBox">
+    </div>
+
+
+    <div class="answer-area">
+
+        <textarea
+            id="gdAnswer"
+            placeholder="Share your opinion here...">
+        </textarea>
+
+        <div class="answer-buttons">
+
+            <button
+                type="button"
+                onclick="startGDVoice()"
+                class="voice-btn">
+
+                🎤 Speak
+
+            </button>
+
+            <button
+                type="button"
+                onclick="sendGDAnswer()"
+                class="send-btn">
+
+                Send →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<div class="gd-result" id="gdResult">
+
+    <div class="result-icon">
+        🎯
+    </div>
+
+    <h2>GD Performance Report</h2>
+
+    <p class="result-topic">
+        Topic:
+        <strong id="resultTopic"></strong>
+    </p>
+
+
+    <div class="score-grid">
+
+        <div class="score-card">
+            <span>🗣️</span>
+            <h4>Communication</h4>
+            <strong id="communicationScore">0</strong>
+            <small>/100</small>
+        </div>
+
+        <div class="score-card">
+            <span>🎯</span>
+            <h4>Relevance</h4>
+            <strong id="relevanceScore">0</strong>
+            <small>/100</small>
+        </div>
+
+        <div class="score-card">
+            <span>💡</span>
+            <h4>Point Quality</h4>
+            <strong id="qualityScore">0</strong>
+            <small>/100</small>
+        </div>
+
+        <div class="score-card">
+            <span>🔄</span>
+            <h4>Repetition</h4>
+            <strong id="repetitionScore">0</strong>
+            <small>/100</small>
+        </div>
+
+        <div class="score-card">
+            <span>🤝</span>
+            <h4>Counter-point</h4>
+            <strong id="counterScore">0</strong>
+            <small>/100</small>
+        </div>
+
+        <div class="score-card">
+            <span>🇬🇧</span>
+            <h4>English</h4>
+            <strong id="englishScore">0</strong>
+            <small>/100</small>
+        </div>
+
+    </div>
+
+
+    <div class="overall-score">
+
+        <p>Overall Score</p>
+
+        <div>
+            <strong id="overallScore">0</strong>
+            <span>/100</span>
+        </div>
+
+    </div>
+
+
+    <div class="feedback-box">
+
+        <h3>📝 AI Feedback</h3>
+
+        <p id="aiFeedback">
+            Your feedback will appear here.
+        </p>
+
+    </div>
+
+
+    <div class="tips-box">
+
+        <h3>💪 Improvement Tips</h3>
+
+        <p id="improvementTips">
+            Your improvement tips will appear here.
+        </p>
+
+    </div>
+
+
+    <button
+        type="button"
+        onclick="location.reload()">
+
+        Practice Again
+
+    </button>
+
+</div>
+
+
+</section>
+
+
+<script src="{{ url_for('static', filename='gd.js') }}?v=3" defer></script>
+</body>
+</html>
+

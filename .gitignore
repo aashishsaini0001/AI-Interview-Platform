@@ -1,0 +1,10 @@
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.db
+instance/
+static/AI Interview Platform.html
+static/AI Interview Platform_files/

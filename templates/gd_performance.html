@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GD Performance | AI Interview Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='gd-performance.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🤖 AI <span>Interview</span> Platform</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/gd">GD Practice</a>
+        <a href="/gd_performance" class="active">GD Performance</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="hero">
+        <div class="tag">✦ YOUR PROGRESS MATTERS</div>
+        <h1>GD Performance <span>Report</span></h1>
+        <p>Review your group discussion scores, understand your strengths
+           and identify areas where you can improve.</p>
+        <a href="/gd" class="primary-btn">＋ Start New GD</a>
+    </section>
+
+    <section class="report-heading">
+        <div>
+            <h2>Your Performance History</h2>
+            <p>All your saved GD evaluations are listed below.</p>
+        </div>
+        <a href="/dashboard" class="back-btn">← Dashboard</a>
+    </section>
+
+    {% if reports %}
+        <div class="report-count">
+            <span>📊</span>
+            <div>
+                <strong>{{ reports|length }} Reports</strong>
+                <small>Your saved GD practice sessions</small>
+            </div>
+        </div>
+
+        {% for report in reports %}
+        <article class="report-card">
+            <div class="report-top">
+                <div>
+                    <span class="report-label">DISCUSSION TOPIC</span>
+                    <h3>{{ report[0] }}</h3>
+                    <p class="date">📅 {{ report[10] }}</p>
+                </div>
+                <div class="overall">
+                    <strong>{{ report[7] }}<small>/100</small></strong>
+                    <span>Overall Score</span>
+                </div>
+            </div>
+
+            <div class="score-grid">
+                <div class="score-item">
+                    <span>Communication</span>
+                    <strong>{{ report[1] }}/100</strong>
+                    <progress class="progress-bar" value="{{ report[1] }}" max="100"></progress>
+                <div class="score-item">
+                    <span>Relevance</span>
+                    <strong>{{ report[2] }}/100</strong>
+                    <progress class="progress-bar" value="{{ report[2] }}" max="100"></progress>
+                </div>
+                <div class="score-item">
+                    <span>Content Quality</span>
+                    <strong>{{ report[3] }}/100</strong>
+                   <progress class="progress-bar" value="{{ report[3] }}" max="100"></progress>
+                </div>
+                <div class="score-item">
+                    <span>Less Repetition</span>
+                    <strong>{{ report[4] }}/100</strong>
+                    <progress class="progress-bar" value="{{ report[4] }}" max="100"></progress>
+                </div>
+                <div class="score-item">
+                    <span>Counter Points</span>
+                    <strong>{{ report[5] }}/100</strong>
+                    <progress class="progress-bar" value="{{ report[5] }}" max="100"></progress>
+                </div>
+                <div class="score-item">
+                    <span>English Skills</span>
+                    <strong>{{ report[6] }}/100</strong>
+                    <progress class="progress-bar" value="{{ report[6] }}" max="100"></progress>
+                </div>
+            </div>
+
+            <div class="feedback-box">
+                <h4>🤖 AI Feedback</h4>
+                <p>{{ report[8] or "No feedback available." }}</p>
+            </div>
+
+            <div class="tips-box">
+                <h4>💡 Improvement Tips</h4>
+                <p>{{ report[9] or "Keep practising to improve your performance." }}</p>
+            </div>
+        </article>
+        {% endfor %}
+
+    {% else %}
+        <section class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h2>No GD Reports Yet</h2>
+            <p>You have not completed any group discussion practice sessions.</p>
+            <p>Start a GD session to receive your AI performance evaluation.</p>
+            <a href="/gd" class="primary-btn">Start GD Practice</a>
+        </section>
+    {% endif %}
+</main>
+
+<footer>
+    <p>© 2026 AI Interview Preparation Platform | Keep Learning, Keep Improving.</p>
+</footer>
+
+</body>
+</html>

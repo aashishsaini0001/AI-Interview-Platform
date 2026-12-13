@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - AI Interview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>🤖 AI Interview</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/gd_performance">
+                📊 GD Performance
+            </a>
+            <a href="/logout" class="nav-btn">Logout</a>
+        </div>
+    </nav>
+
+
+    <!-- DASHBOARD HERO -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-text">
+
+            <p class="dashboard-tag">
+                ✦ YOUR INTERVIEW SPACE
+            </p>
+
+            <h1>
+                Welcome back,
+                <span>{{ session["user"] }}</span> 👋
+            </h1>
+
+            <p>
+                Practice your interview skills, improve your confidence,
+                and get ready for your next opportunity.
+            </p>
+
+            <a href="/interview" class="btn">
+                ▶ Start New Interview
+            </a>
+
+        </div>
+
+
+        <div class="dashboard-image">
+
+            <div class="dashboard-glow"></div>
+
+            <img
+                src="{{ url_for('static', filename='dashboard.jpg') }}"
+                alt="AI Interview Dashboard"
+            >
+
+            <div class="dashboard-badge">
+                🤖 AI Practice Ready
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats-section">
+
+        <div class="stats-title">
+
+            <p class="section-tag">
+                ✦ YOUR PROGRESS
+            </p>
+
+            <h2>
+                Your Interview Performance
+            </h2>
+
+            <p>
+                Track your progress and improve with every interview.
+            </p>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <h3>
+                    Total Interviews
+                </h3>
+
+                <h2>
+                    {{ total }}
+                </h2>
+
+                <p>
+                    Completed interviews
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Average Score
+                </h3>
+
+                <h2>
+                    {{ average }}%
+                </h2>
+
+                <p>
+                    Your overall performance
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Best Score
+                </h3>
+
+                <h2>
+                    {{ best }}%
+                </h2>
+
+                <p>
+                    Your highest interview score
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERVIEW HISTORY -->
+
+    <section class="history-section">
+
+        <div class="stats-title">
+
+            <p class="section-tag">
+                ✦ INTERVIEW HISTORY
+            </p>
+
+            <h2>
+                Your Previous Interviews
+            </h2>
+
+            <p>
+                View your previous interview scores and categories.
+            </p>
+
+        </div>
+
+
+        <div class="history-table-box">
+
+            {% if history %}
+
+            <table class="history-table">
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Category</th>
+                        <th>Score</th>
+                        <th>Date & Time</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for interview in history %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            <span class="category-badge">
+                                {{ interview[0] }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <span class="score-badge">
+                                {{ interview[1] }}%
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ interview[2] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="no-history">
+
+                <div>
+                    📋
+                </div>
+
+                <h3>
+                    No Interview History Yet
+                </h3>
+
+                <p>
+                    Complete your first interview to see your results here.
+                </p>
+
+                <a href="/interview" class="btn">
+                    ▶ Start Interview
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ACTION -->
+
+    <section class="dashboard-action">
+
+        <div>
+
+            <p>
+                READY TO IMPROVE?
+            </p>
+
+            <h2>
+                Your Next Opportunity Starts With Practice.
+            </h2>
+
+        </div>
+
+        <a href="/interview" class="btn">
+            Start Practicing →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>
+            🤖 AI Interview
+        </h3>
+
+        <p>
+            Practice smarter. Speak confidently. Succeed.
+        </p>
+
+        <p class="copyright">
+            © 2026 AI Interview Platform
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
